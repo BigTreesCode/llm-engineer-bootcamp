@@ -95,11 +95,13 @@ async def extract_info(text):
 async def main():
     print(f"🚀 开始运行提取任务，使用模型：{model} ...\n")
 
-    for case in test_cases:
-        print(f"--- 测试案例：{case['id']} ---")
-        print(f"输入文本：{case['text'][:50]}...")
+    tasks = [extract_info(case["text"]) for case in test_cases]
 
-        result = await extract_info(case['text'])
+    results = await asyncio.gather(*tasks)
+
+    for i,result in enumerate(results):
+        print(f"--- 测试案例：{test_cases[i]['id']} ---")
+        print(f"输入文本：{test_cases[i]['text']}...")
 
         if result['status'] == 'success':
             print("✅ 提取成功！结果如下：")
